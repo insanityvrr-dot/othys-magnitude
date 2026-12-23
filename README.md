@@ -1,3 +1,43 @@
+<!-- ───────── Othys fork notice (added by The Tinker Group; everything below the line is upstream Magnitude, unchanged) ───────── -->
+<p align="center">
+  <a href="https://othys.ai"><img alt="Othys + Magnitude" src="assets/othys/othys-magnitude-banner.png" width="640"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/magnitudedev/magnitude"><img src="https://img.shields.io/badge/upstream-magnitudedev%2Fmagnitude-0369a1?style=flat-square" alt="Upstream"></a>
+  <a href="https://github.com/insanityvrr-dot/open-sundance"><img src="https://img.shields.io/badge/train%20with-open--othys-2F86FF?style=flat-square" alt="open-othys"></a>
+  <a href="https://othys.ai/?edition=enterprise"><img src="https://img.shields.io/badge/Othys-Enterprise-00C46A?style=flat-square&labelColor=050505" alt="Othys Enterprise"></a>
+  <img src="https://img.shields.io/badge/license-Apache--2.0-gray?style=flat-square" alt="Apache 2.0">
+</p>
+
+> **This is a community fork of [Magnitude](https://github.com/magnitudedev/magnitude), maintained by The Tinker Group, the makers of [Othys](https://othys.ai).**
+> It is not affiliated with or endorsed by the Magnitude team. For the engine itself, its releases, installers and support, go to the [upstream repo](https://github.com/magnitudedev/magnitude) and give it a star.
+> This fork adds one thing: a guide for **training or fine-tuning a model with Othys, then running it with Magnitude**. See [OTHYS.md](OTHYS.md).
+
+### Train it with Othys. Run it with Magnitude.
+
+The two tools solve the same problem from opposite ends: the model is bigger than your memory.
+
+| | **Othys** | **Magnitude** |
+|---|---|---|
+| Job | Training and fine-tuning | Inference |
+| Trick | Streams weight blocks from SSD while it trains | Streams experts across GPU, RAM and SSD while it generates |
+| Runs on | Apple Silicon (MLX), single NVIDIA GPU; Enterprise: multi-GPU, DGX Spark, clusters | Apple Silicon, NVIDIA, AMD, Intel, CPU |
+
+```sh
+# 1. fine-tune bigger than your RAM with open-othys
+othys import ~/models/Qwen3-8B-mlx qwen8b
+othys train qwen8b --mode lora --data chats.jsonl --steps 1000
+othys export-adapters qwen8b ./adapters
+# 2. export, fuse and convert to GGUF (OTHYS.md has every step)
+# 3. run it with Magnitude
+```
+
+**Training across a whole team, a DGX Spark or a GPU cluster?** [Othys Enterprise](https://othys.ai/?edition=enterprise) adds multi-GPU and multi-node training (NCCL, Slurm, Kubernetes) with signed licences. Email **rsteindesigns@gmail.com** to book a call.
+
+---
+<!-- ───────── end of fork notice ───────── -->
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/icon-dark.svg">
