@@ -7,7 +7,7 @@ This fork of [Magnitude](https://github.com/magnitudedev/magnitude) is maintaine
 ## 1. Fine-tune with open-othys
 
 ```sh
-pip install "open-othys[import] @ git+https://github.com/insanityvrr-dot/open-sundance"   # builds from source; needs Rust
+pip install "open-othys[import] @ git+https://github.com/insanityvrr-dot/open-othys"   # builds from source; needs Rust
 
 othys import ~/models/Qwen3-8B-mlx qwen8b          # an mlx-lm model directory
 othys train qwen8b --mode lora --data chats.jsonl --eval-data eval.jsonl --steps 1000 --keep-best
@@ -15,7 +15,7 @@ othys sample qwen8b --prompt "Hello"                 # quick check
 othys export-adapters qwen8b ./adapters              # mlx-lm adapter format
 ```
 
-Requirements and the full option list are in the [open-othys README](https://github.com/insanityvrr-dot/open-sundance).
+Requirements and the full option list are in the [open-othys README](https://github.com/insanityvrr-dot/open-othys).
 
 ## 2. Fuse the adapters into a full model
 
@@ -57,5 +57,5 @@ Enterprise is not in any public repo. Email **rsteindesigns@gmail.com** or book 
 ## Licences
 
 - Magnitude: Apache-2.0, © the Magnitude authors. See [LICENSE](LICENSE).
-- open-othys: Business Source License 1.1. See its repo.
+- open-othys: Apache-2.0, © The Tinker Group LLC. See its repo.
 - The files this fork adds are listed in [FORK-NOTICE.md](FORK-NOTICE.md).
